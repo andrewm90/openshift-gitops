@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: elastic
+  labels:
+    app.kubernetes.io/name: elastic
+    app.kubernetes.io/part-of: elk-stack
+    argocd.argoproj.io/managed-by: openshift-gitops
+  annotations:
+    openshift.io/description: "ELK Stack namespace"
+    openshift.io/display-name: "Elastic Stack"
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: elastic-quota
+  namespace: elastic
+spec:
+  hard:
+    requests.cpu: "10"
+    requests.memory: 20Gi
+    limits.cpu: "20"
+    limits.memory: 40Gi
+    pods: "20"
+    persistentvolumeclaims: "10"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: elastic-limits
+  namespace: elastic
+spec:
+  limits:
+    - default:
+        cpu: "1"
+        memory: 2Gi
+      defaultRequest:
+        cpu: 100m
+        memory: 256Mi
+      type: Container
